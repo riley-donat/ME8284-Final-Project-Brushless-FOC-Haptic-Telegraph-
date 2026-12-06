@@ -94,7 +94,7 @@ BLDCMotor motor(11); // 11 pole pairs
 BLDCDriver3PWM driver(3, 5, 6, 4); // IN1, IN2, IN3, EN
 
 float turnOffset = 0; // whole turns, so target is on the current turn
-float integral   = 0;
+float integral = 0;
 bool  wasPressed = false;
 unsigned long lastMicros = 0, lastLog = 0;
 
@@ -114,11 +114,11 @@ void setup() {
   // Torque mode, we can only set the voltage on FOCmini, which is roughly torque
   motor.controller = MotionControlType::torque;
   motor.torque_controller = TorqueControlType::voltage;
-  motor.voltage_limit     = MAX_VOLTS;
-  motor.LPF_velocity.Tf   = 0.01f; // speed smoothing for D term
+  motor.voltage_limit = MAX_VOLTS;
+  motor.LPF_velocity.Tf = 0.01f; // speed smoothing for D term
 
   // Measured alignment from initialization
-  motor.sensor_direction    = Direction::CCW;
+  motor.sensor_direction = Direction::CCW;
   motor.zero_electric_angle = 4.725f;
 
   motor.init();
